@@ -13,3 +13,4 @@ Practical, production-grade SQL Server scripts designed for high-assurance aviat
 8. `08-parameter-sniffing-skewed-data.sql`: Parameter sniffing diagnosis, statistics I/O measurement, and mitigation.
 9. `09-inventory-sync-merge-output-audit.sql`: Depot inventory sync using `MERGE` with `OUTPUT $action` audit and `HOLDLOCK`.
 10. `10-mission-debrief-json-ingestion.sql`: Ingesting nested debrief JSON records with `OPENJSON` and quarantine routing.
+11. `11-missing-heartbeats-generate-series.sql`: Hours with missing sensor heartbeats, including full outages, using `GENERATE_SERIES` and `DATE_BUCKET`.

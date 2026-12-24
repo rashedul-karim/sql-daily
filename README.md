@@ -46,6 +46,7 @@ sql-daily/
 * `08-parameter-sniffing-skewed-data.sql`: Diagnosing plan regressions caused by parameter sniffing on skewed base workloads.
 * `09-inventory-sync-merge-output-audit.sql`: Safe concurrent depot synchronization using `MERGE ... OUTPUT $action` with `HOLDLOCK`.
 * `10-mission-debrief-json-ingestion.sql`: Ingesting complex nested JSON debriefs with `OPENJSON` and quarantine exception routing.
+* `11-missing-heartbeats-generate-series.sql`: Hours where a sensor sent too few heartbeats, including hours with none at all. Build the expected grid first, then LEFT JOIN.
 
 ### 2. Defence: Oracle Database (`defence/oracle/`)
 * `01-inspection-due-hours-or-calendar.sql`: 100-hour vs 6-month inspection due calculation (`ADD_MONTHS` and `NVL`).
