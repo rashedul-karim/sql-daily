@@ -1,39 +1,38 @@
-# sql-daily: Mission-Critical RDBMS Practices & Systems Engineering
+# sql-daily
 
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14%20%7C%2015%20%7C%2016-336791?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Oracle Database](https://img.shields.io/badge/Oracle-19c%20%7C%2023ai-F80000?style=flat-square&logo=oracle&logoColor=white)](https://www.oracle.com/database/)
 [![Microsoft SQL Server](https://img.shields.io/badge/SQL%20Server-2016%20%7C%202019%20%7C%202022-CC292B?style=flat-square&logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0%20InnoDB-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
 
-An ongoing, practical showcase of database engineering, query tuning, and RDBMS internals across **Microsoft SQL Server, Oracle Database, PostgreSQL, and MySQL**.
+SQL practice, one database problem per file, the query that solves it, the mistake people usually make, and the output you should get. PostgreSQL, Oracle, SQL Server and MySQL.
 
-Curated by **Rashed Ul Karim**, database administrator with 20+ years of production experience on Oracle, SQL Server, MySQL and PostgreSQL.
+I have worked as a DBA for about 20 years, including on government and defence systems in Bangladesh and Kuwait. The problems here are the kind that come back again and again in production.
+
+All tables, names, tail numbers, sites and readings here are made up. Nothing comes from a real system.
+
+Each file runs on its own. Open it, check the engine named at the top, and run it on a scratch database.
 
 ---
 
-### Mandatory Compliance & Data Attribution Notice
-> **Notice:** All table schemas, flight identifiers, base locations, telemetry streams, radar tracks, asset tags, serial numbers, and maintenance records across this entire repository are **100% synthetic and fictitious**. They have been compiled independently using mathematical simulations, procedural generators, and open standards for technical portfolio review, systems architecture evaluation, and academic research. No classified, sensitive, proprietary or operational data of any military or government organisation is contained herein.
-
----
-
-## Repository Architecture
+## Layout
 
 ```text
 sql-daily/
 ├── defence/
-│   ├── sqlserver/    # 10 Mission-Critical SQL Server Engineering Modules
-│   ├── oracle/       # 10 High-Assurance Oracle Database 19c/23ai Modules
-│   └── systems/      # 22 Advanced Distributed Systems, Security & Storage Internals
-├── advanced/         # Gaps & Islands, Recursive BoM, Sessionization, SCD Type 2
-├── tuning/           # Partial/Covering Indexes, Sargability & Expression Indexes
-├── joins/            # NOT IN NULL Anti-Join Traps, Lateral Joins & Top-N Optimization
-├── dialects/         # Cross-Database Atomic Upsert & Keyset Seek Pagination
+│   ├── sqlserver/    # SQL Server problems
+│   ├── oracle/       # Oracle 19c and 23ai problems
+│   └── systems/      # storage internals, security, sync and math in SQL
+├── advanced/         # gaps and islands, recursive BOM, sessions, SCD type 2
+├── tuning/           # partial and covering indexes, sargable predicates
+├── joins/            # the NOT IN null trap, LATERAL, top N per group
+├── dialects/         # upsert and keyset pagination on three engines
 └── docker-compose.yml
 ```
 
 ---
 
-## Comprehensive Catalogue
+## Files
 
 ### 1. Defence: Microsoft SQL Server (`defence/sqlserver/`)
 * `01-temporal-table-aircraft-configuration.sql`: System-versioned temporal tables for historical fit & change audits (`FOR SYSTEM_TIME`).
