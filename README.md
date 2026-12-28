@@ -58,6 +58,7 @@ sql-daily/
 * `08-bulk-load-error-logging.sql`: High-speed batch loading isolating bad records via DML `LOG ERRORS` and `FORALL SAVE EXCEPTIONS`.
 * `09-telemetry-interval-partitioning.sql`: Monthly auto-partitioning for high-velocity telemetry with local index pruning.
 * `10-fefo-stock-allocation.sql`: First-Expired-First-Out shelf-life lot allocation in pure set-based SQL using interval overlap math.
+* `11-tool-control-keep-dense-rank-last.sql`: Which tools are still out at 18:00 and which aircraft cannot be released. The last event per tool, with every column from that same row.
 
 ### 3. Defence: Systems, Internals & Distributed Consistency (`defence/systems/`)
 * `01-offline-crdt-sync.sql`: State-based Conflict-Free Replicated Data Types (CvRDT) for disconnected base synchronization.

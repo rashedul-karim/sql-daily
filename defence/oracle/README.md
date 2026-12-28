@@ -13,3 +13,4 @@ Advanced Oracle database scripts focusing on operational availability, partition
 8. `08-bulk-load-error-logging.sql`: High-speed bulk loading with `LOG ERRORS` and `FORALL SAVE EXCEPTIONS`.
 9. `09-telemetry-interval-partitioning.sql`: Monthly auto-partitioning for high-velocity telemetry with local index pruning.
 10. `10-fefo-stock-allocation.sql`: First-Expired-First-Out (FEFO) stock allocation in pure SQL via interval overlap math.
+11. `11-tool-control-keep-dense-rank-last.sql`: Tools still checked out at shift end, and the aircraft they hold back, using `KEEP (DENSE_RANK LAST)`.
