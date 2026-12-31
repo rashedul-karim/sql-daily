@@ -65,3 +65,29 @@ ORDER BY path;
 
 -- Oracle equivalent: CONNECT BY NOCYCLE PRIOR child_part = parent_part, with CONNECT_BY_ISCYCLE.
 -- SQL Server: recursive CTE as above, with OPTION (MAXRECURSION n) as a safety limit.
+
+/*
+Expected output (PostgreSQL 17):
+
+   component    | lvl | total_qty |                       path                        | is_cycle 
+----------------+-----+-----------+---------------------------------------------------+----------
+ FUEL-PUMP      |   1 |         2 | ENGINE > FUEL-PUMP                                | f
+   SEAL-KIT     |   2 |         6 | ENGINE > FUEL-PUMP > SEAL-KIT                     | f
+     O-RING     |   3 |        24 | ENGINE > FUEL-PUMP > SEAL-KIT > O-RING            | f
+       SEAL-KIT |   4 |        24 | ENGINE > FUEL-PUMP > SEAL-KIT > O-RING > SEAL-KIT | t
+ TURBINE        |   1 |         1 | ENGINE > TURBINE                                  | f
+   BLADE        |   2 |        24 | ENGINE > TURBINE > BLADE                          | f
+   SHAFT        |   2 |         1 | ENGINE > TURBINE > SHAFT                          | f
+(7 rows)
+
+   part    | lvl | total_qty | is_cycle 
+-----------+-----+-----------+----------
+ FUEL-PUMP |   1 |         2 | f
+ SEAL-KIT  |   2 |         6 | f
+ O-RING    |   3 |        24 | f
+ SEAL-KIT  |   4 |        24 | t
+ TURBINE   |   1 |         1 | f
+ BLADE     |   2 |        24 | f
+ SHAFT     |   2 |         1 | f
+(7 rows)
+*/
