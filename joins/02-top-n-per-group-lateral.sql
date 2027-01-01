@@ -29,13 +29,16 @@ INSERT INTO staff VALUES
 
 -- Compare the three ranking functions side by side
 SELECT d.dept_name, s.name, s.salary,
-       ROW_NUMBER() OVER w AS row_num,
+       ROW_NUMBER() OVER (PARTITION BY s.dept_id ORDER BY s.salary DESC, s.emp_id) AS row_num,
        RANK()       OVER w AS rnk,
        DENSE_RANK() OVER w AS dense_rnk
 FROM staff s
 JOIN departments d USING (dept_id)
 WINDOW w AS (PARTITION BY s.dept_id ORDER BY s.salary DESC)
-ORDER BY d.dept_name, s.salary DESC;
+ORDER BY d.dept_name, s.salary DESC, s.emp_id;
+-- ROW_NUMBER gets emp_id as a tie-breaker. Without it, Bina and Chanda (same
+-- salary) can swap places between runs and the "top 2" changes. RANK and
+-- DENSE_RANK keep the plain window because ties are what they are for.
 
 -- Top 2 including ties (Data returns 3 people)
 SELECT dept_name, name, salary
@@ -62,3 +65,37 @@ CROSS JOIN LATERAL (
 ORDER BY d.dept_name, top.salary DESC;
 
 -- Use LEFT JOIN LATERAL ... ON true to keep departments that have no staff at all.
+
+/*
+Expected output (PostgreSQL 17):
+
+ dept_name |  name  | salary | row_num | rnk | dense_rnk 
+-----------+--------+--------+---------+-----+-----------
+ Data      | Arif   |   9000 |       1 |   1 |         1
+ Data      | Bina   |   8500 |       2 |   2 |         2
+ Data      | Chanda |   8500 |       3 |   2 |         2
+ Data      | Dipu   |   7000 |       4 |   4 |         3
+ Infra     | Esha   |   9500 |       1 |   1 |         1
+ Infra     | Farid  |   6000 |       2 |   2 |         2
+ Security  | Gazi   |   8000 |       1 |   1 |         1
+(7 rows)
+
+ dept_name |  name  | salary 
+-----------+--------+--------
+ Data      | Arif   |   9000
+ Data      | Bina   |   8500
+ Data      | Chanda |   8500
+ Infra     | Esha   |   9500
+ Infra     | Farid  |   6000
+ Security  | Gazi   |   8000
+(6 rows)
+
+ dept_name | name  | salary 
+-----------+-------+--------
+ Data      | Arif  |   9000
+ Data      | Bina  |   8500
+ Infra     | Esha  |   9500
+ Infra     | Farid |   6000
+ Security  | Gazi  |   8000
+(5 rows)
+*/
